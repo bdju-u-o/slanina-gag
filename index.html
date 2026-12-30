@@ -2,22 +2,590 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>slanina gag</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slanina Gag | Official Consortium</title>
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    /* Classic institutional serif typography with warm parchment background */
     body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      background-color: #d9d3c7;
+      color: #1c1917;
       margin: 0;
-      height: 100vh;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm ivory/cream content cards with crisp dark borders */
+    .formal-card {
+      background-color: #f4f1ea;
+      border: 1px solid #8f887a;
+      box-shadow: 0 2px 6px rgba(27, 38, 59, 0.08);
+    }
+
+    /* Primary deep navy action button */
+    .formal-btn {
+      background-color: #1b263b;
+      color: #f4f1ea;
+      border: 1px solid #1b263b;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .formal-btn:hover {
+      background-color: #b89b5e;
+      border-color: #b89b5e;
+      color: #1b263b;
+    }
+
+    /* Secondary outlined button */
+    .formal-btn-outline {
+      background-color: transparent;
+      color: #1b263b;
+      border: 1px solid #1b263b;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .formal-btn-outline:hover {
+      background-color: #1b263b;
+      color: #f4f1ea;
+    }
+
+    /* Top navigation tab links on deep navy header */
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #d6cfc0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.75rem 0.25rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #f4f1ea;
+      border-bottom: 2px solid rgba(184, 155, 94, 0.5);
+    }
+
+    .tab-btn.active {
+      color: #f4f1ea;
+      border-bottom: 2px solid #b89b5e;
+      font-weight: bold;
+    }
+
+    /* Hide inactive sections */
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Clean framing for the embedded institutional SVG emblem */
+    .logo-frame {
+      background-color: #f4f1ea;
+      border: 1px solid #b89b5e;
+      border-radius: 2px;
+      padding: 2px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      background-color: white;
-      font-family: "Comic Sans MS", "Comic Sans", cursive;
-      font-size: 48px;
-      color: black;
+      justify-content: center;
+      flex-shrink: 0;
     }
   </style>
 </head>
-<body>
-  slanina gag
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Institutional Navigation Header -->
+  <header class="w-full bg-[#1b263b] border-b-2 border-[#b89b5e] sticky top-0 z-20 shadow-md">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Brand Wordmark + Embedded Vector Emblem -->
+      <div class="cursor-pointer select-none flex items-center gap-3.5" onclick="switchTab('home')">
+        <div class="logo-frame w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+          <svg viewBox="0 0 800 800" width="800" height="800" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <g id="Layer_1">
+              <title>Layer 1</title>
+              <text font-style="normal" font-weight="bold" xml:space="preserve" text-anchor="start" font-family="Noto Sans JP" font-size="165" id="svg_3" y="642.46835" x="32" stroke-width="0" stroke="#000" fill="#000000">SLANINA</text>
+              <text font-style="normal" font-weight="bold" xml:space="preserve" text-anchor="start" font-family="Noto Sans JP" font-size="165" id="svg_4" y="776.18987" x="227" stroke-width="0" stroke="#000" fill="#000000">GAG</text>
+              <g id="svg_13">
+                <g stroke="null">
+                  <path stroke="null" fill="#fc873d" d="m321.72273,332.32899l-96.22097,132.11292l21.11291,17.65399s36.92514,7.36706 72.05343,-21.2926c35.17321,-28.65966 46.04412,-57.7236 49.50304,-65.53987s19.04654,-35.80211 39.08135,-46.89762c30.18697,-16.71065 60.19426,-13.11696 70.16674,-15.31809c9.97248,-2.15621 28.21044,-8.26548 41.23756,-28.65966c13.02712,-20.39417 10.15217,-40.69851 30.99555,-56.33105s43.48361,-11.18535 69.49293,-27.2671c26.05423,-16.08175 47.88588,-51.43465 53.36625,-63.02429c7.90611,-16.71065 13.79077,-32.56779 13.52125,-43.61838c-0.22461,-8.26548 -4.31242,-14.0603 -13.29664,-18.86686c-7.32214,-3.90813 -11.58964,-5.57022 -11.58964,-5.57022l-339.42375,242.61881z"/>
+                  <path stroke="null" fill="#d9411c" d="m348.67538,258.52364l-59.92473,45.1457s-75.46743,98.60179 -76.54554,101.56658c-1.03319,2.91987 -4.0429,5.92958 -11.14043,9.70296c-6.42372,3.414 -17.74383,8.22056 -17.74383,8.22056s24.66168,25.51518 32.02874,32.43303c7.36706,6.96277 21.2926,18.05828 21.2926,18.05828s33.82558,0.17968 64.64145,-25.42534s43.43869,-58.62202 51.21004,-76.85998c7.81627,-18.23796 22.9996,-42.54027 42.13598,-51.21004c19.09146,-8.66977 64.23716,-6.51356 94.19953,-29.10887c29.96237,-22.59531 22.1461,-52.51275 46.89762,-69.89722c24.75152,-17.38446 44.11251,-12.17362 65.58479,-26.27884c22.59531,-14.86888 38.00324,-37.86848 46.94254,-54.3096c9.7928,-17.96844 19.00162,-48.15541 19.00162,-48.15541s-18.23796,-10.6463 -39.93485,-19.31607c-16.71065,-6.69324 -37.32943,-13.47633 -37.32943,-13.47633s-33.42129,47.34683 -42.54027,56.8701s-68.5945,27.35694 -68.5945,27.35694l-58.5771,82.11575l-71.60422,32.56779z"/>
+                  <path stroke="null" fill="#b42f17" d="m183.50053,395.44312l-28.21044,-6.15419s-13.79077,-15.31809 -16.26143,-19.94496c-2.47066,-4.58195 -0.6289,-10.10725 6.42372,-10.73614s28.52489,-0.6289 42.04614,-2.15621c13.47633,-1.52732 38.63214,-6.73816 54.3096,-26.05423c15.63254,-19.31607 22.68515,-47.61636 26.68313,-64.73129c5.66006,-24.12263 20.21449,-37.68879 41.68677,-42.89964s60.10442,-4.17766 74.20964,-15.22825c14.10522,-11.05059 18.50749,-47.39175 23.35897,-62.44031c6.42372,-19.94496 19.94496,-30.99555 34.36463,-31.89397c17.65399,-1.12303 38.31769,8.35532 38.31769,8.35532l-24.79644,29.37839l-29.42331,78.20762s-107.45125,33.55605 -108.88872,33.55605c-1.43747,0 -40.29422,61.90126 -42.67504,65.71955c-2.38082,3.81829 -36.47592,51.79402 -44.60664,53.23149c-8.22056,1.4824 -46.53825,13.79077 -46.53825,13.79077z"/>
+                  <path stroke="null" fill="#feb896" d="m551.35934,51.66202c-10.82598,-0.04492 -13.79077,13.79077 -15.04857,21.47228c-1.21287,7.68151 -1.84176,20.25941 -8.57993,31.89397s-16.57588,16.57588 -16.57588,16.57588s-62.53016,-8.3104 -79.51033,26.4136c-18.19304,37.23958 -8.53501,58.84663 -30.32174,76.0514c-35.53258,28.03076 -66.57306,3.05463 -99.36545,32.52287c-24.88628,22.32578 -33.73574,92.31284 -74.52409,115.04291s-72.99677,16.6208 -72.99677,16.6208l15.94699,20.21449s18.14812,-4.2675 29.87252,-5.92958c5.34561,-0.76366 8.17564,-0.13476 9.43343,0.22461c2.83003,0.89842 2.15621,3.414 2.15621,3.414s20.21449,-6.91785 40.42898,-25.02105c20.25941,-18.1032 41.1028,-58.5771 45.10077,-67.47148c3.99798,-8.89438 12.57791,-23.94294 17.15986,-19.63052s-10.78106,61.40713 -36.2064,97.25416c-21.47228,30.23189 -44.38204,39.03643 -58.30757,44.65156c-13.47633,5.43545 -18.77702,6.01943 -18.77702,6.01943s5.61514,5.7499 10.19709,10.19709c3.32416,3.23432 9.56819,8.75961 9.56819,8.75961s30.27681,-5.52529 67.69608,-41.73169s51.61433,-103.36343 77.21935,-136.47027c22.1461,-28.65966 51.92878,-30.59126 66.6629,-37.01498s25.42534,-16.98017 30.95063,-37.23958s9.52327,-54.62405 39.26103,-62.57508s63.78795,1.84176 76.6803,-26.36868c12.89235,-28.21044 13.02712,-58.89155 13.02712,-58.89155s-26.05423,-8.9393 -41.14772,-8.98422z"/>
+                  <path stroke="null" fill="#fc6b4a" d="m483.9777,163.74014c5.43545,-2.24605 21.74181,7.50182 24.12263,16.12667c2.3359,8.66977 2.3359,13.56617 6.78308,18.23796c4.44719,4.67179 15.45285,8.04088 15.67746,13.11696c0.31445,6.19911 -18.73209,22.23594 -40.69851,14.95872c-22.01133,-7.2323 -20.12465,-22.50547 -20.34925,-25.33549s7.68151,-34.27479 14.46459,-37.10482z"/>
+                  <path stroke="null" fill="#fc6b4a" d="m430.38684,139.61751c-0.6289,-2.65034 -14.23999,-7.81627 -18.50749,3.14448c-4.40227,11.32011 -5.21085,19.09146 -0.53905,24.21247c2.78511,3.05463 6.06435,3.23432 7.90611,1.66208c1.84176,-1.57224 1.07811,-4.76164 6.28895,-16.6208c2.11129,-4.8964 5.52529,-9.52327 4.85148,-12.39822z"/>
+                  <path stroke="null" fill="#faffff" d="m421.58231,176.13836s1.66208,1.34763 6.82801,1.4824c7.4569,0.22461 11.05059,-6.73816 16.93525,-4.40227c6.37879,2.51558 7.81627,9.65803 8.62485,14.28491c0.89842,4.94132 3.414,7.72643 6.55848,8.35532c2.83003,0.53905 6.42372,-1.16795 6.42372,-1.16795s2.15621,-8.9393 6.06435,-19.40591c2.06637,-5.57022 7.09753,-13.38648 7.09753,-13.38648s-2.20113,-4.49211 -10.15217,-5.83974c-7.00769,-1.16795 -10.60138,3.36908 -17.96844,-0.6289c-6.01943,-3.27924 -4.0429,-7.4569 -9.61311,-12.03885c-4.31242,-3.59369 -5.7499,-3.09956 -5.7499,-3.09956s-4.2675,4.67179 -8.40024,14.73412c-3.72845,9.25374 -6.64832,21.11291 -6.64832,21.11291z"/>
+                  <path stroke="null" fill="#faffff" d="m566.45283,76.45846c-6.24403,2.24605 -13.74585,18.1032 -8.22056,27.896c5.52529,9.7928 23.62849,9.7928 23.62849,9.7928s3.1894,-8.53501 4.67179,-14.28491c1.4824,-5.7499 3.14448,-13.11696 3.14448,-13.11696s-8.44516,-3.95306 -11.45488,-6.28895c-2.91987,-2.29098 -5.79482,-6.15419 -11.76933,-3.99798z"/>
+                  <path stroke="null" fill="#fc6b48" d="m589.81179,86.79031s8.66977,4.22258 25.33549,2.69527c13.16188,-1.21287 19.8102,-1.25779 23.44881,3.1894c3.63861,4.49211 3.27924,11.76933 1.4824,20.70862c-2.3359,11.76933 -8.17564,14.59935 -17.2497,11.67948c-9.20882,-2.96479 -18.68717,-6.42372 -22.77499,-7.59166c-7.63659,-2.11129 -18.05828,-3.27924 -18.05828,-3.27924s2.96479,-8.35532 4.44719,-13.70093c1.4824,-5.34561 3.36908,-13.70093 3.36908,-13.70093z"/>
+                  <path stroke="null" fill="#fa6c43" d="m292.56894,236.2877c-4.62687,0.31445 -15.5427,11.45488 -14.37475,18.77702c0.89842,5.61514 7.18737,9.1639 8.71469,9.7928c3.95306,1.61716 8.3104,-6.73816 10.78106,-9.25374c2.47066,-2.51558 7.99595,-6.06435 7.68151,-9.25374c-0.44921,-4.44719 -7.00769,-10.42169 -12.80251,-10.06232z"/>
+                  <path stroke="null" fill="#fefeff" d="m291.13147,270.38281c-1.30271,2.65034 5.70498,8.9393 10.19709,11.27519c4.49211,2.3359 13.02712,-3.45892 20.70862,2.29098s5.07608,15.18333 7.86119,18.55241c2.78511,3.414 7.72643,8.44516 14.10522,10.33185c4.58195,1.34763 5.88466,-3.05463 10.37677,-11.63456c4.53703,-8.62485 6.10927,-9.07406 5.88466,-11.63456c-0.26953,-3.32416 -9.92756,-13.43141 -17.78875,-18.77702s-18.9567,-10.42169 -22.1461,-13.65601c-3.1894,-3.1894 -5.79482,-9.52327 -8.40024,-8.04088c-1.84176,1.03319 -7.09753,4.13274 -11.81425,9.1639c-3.63861,3.86321 -7.59166,9.34359 -8.98422,12.12869z"/>
+                  <path stroke="null" fill="#fa6c43" d="m360.93884,300.79438c-5.03116,1.97653 -10.91582,14.64428 -11.23027,18.01336c-0.35937,4.17766 9.07406,13.02712 14.59935,13.02712s13.2068,-13.2068 11.94901,-17.69891c-1.30271,-4.44719 -10.78106,-15.13841 -15.31809,-13.34156z"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl tracking-[0.2em] uppercase text-[#f4f1ea] font-normal">
+            SLANINA GAG
+          </div>
+          <div class="text-[11px] tracking-[0.16em] uppercase text-[#b89b5e]">
+            The Criminal Organization
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-6 sm:gap-8" aria-label="Primary Navigation">
+        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
+        <button class="tab-btn" data-tab="members" onclick="switchTab('members')">Members</button>
+        <button class="tab-btn" data-tab="shop" onclick="switchTab('shop')">Shop</button>
+        <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow w-full max-w-5xl mx-auto px-6 py-12 sm:py-16">
+
+    <!-- ================= HOME TAB ================= -->
+    <section id="tab-home" class="tab-section active">
+      <div class="formal-card p-8 sm:p-16 text-center mb-10">
+        <div class="logo-frame w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 shadow-sm" aria-label="Slanina Gag Official Emblem">
+          <svg viewBox="0 0 800 800" width="800" height="800" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <g id="Layer_1_home">
+              <title>Layer 1</title>
+              <text font-style="normal" font-weight="bold" xml:space="preserve" text-anchor="start" font-family="Noto Sans JP" font-size="165" id="svg_3_home" y="642.46835" x="32" stroke-width="0" stroke="#000" fill="#000000">SLANINA</text>
+              <text font-style="normal" font-weight="bold" xml:space="preserve" text-anchor="start" font-family="Noto Sans JP" font-size="165" id="svg_4_home" y="776.18987" x="227" stroke-width="0" stroke="#000" fill="#000000">GAG</text>
+              <g id="svg_13_home">
+                <g stroke="null">
+                  <path stroke="null" fill="#fc873d" d="m321.72273,332.32899l-96.22097,132.11292l21.11291,17.65399s36.92514,7.36706 72.05343,-21.2926c35.17321,-28.65966 46.04412,-57.7236 49.50304,-65.53987s19.04654,-35.80211 39.08135,-46.89762c30.18697,-16.71065 60.19426,-13.11696 70.16674,-15.31809c9.97248,-2.15621 28.21044,-8.26548 41.23756,-28.65966c13.02712,-20.39417 10.15217,-40.69851 30.99555,-56.33105s43.48361,-11.18535 69.49293,-27.2671c26.05423,-16.08175 47.88588,-51.43465 53.36625,-63.02429c7.90611,-16.71065 13.79077,-32.56779 13.52125,-43.61838c-0.22461,-8.26548 -4.31242,-14.0603 -13.29664,-18.86686c-7.32214,-3.90813 -11.58964,-5.57022 -11.58964,-5.57022l-339.42375,242.61881z"/>
+                  <path stroke="null" fill="#d9411c" d="m348.67538,258.52364l-59.92473,45.1457s-75.46743,98.60179 -76.54554,101.56658c-1.03319,2.91987 -4.0429,5.92958 -11.14043,9.70296c-6.42372,3.414 -17.74383,8.22056 -17.74383,8.22056s24.66168,25.51518 32.02874,32.43303c7.36706,6.96277 21.2926,18.05828 21.2926,18.05828s33.82558,0.17968 64.64145,-25.42534s43.43869,-58.62202 51.21004,-76.85998c7.81627,-18.23796 22.9996,-42.54027 42.13598,-51.21004c19.09146,-8.66977 64.23716,-6.51356 94.19953,-29.10887c29.96237,-22.59531 22.1461,-52.51275 46.89762,-69.89722c24.75152,-17.38446 44.11251,-12.17362 65.58479,-26.27884c22.59531,-14.86888 38.00324,-37.86848 46.94254,-54.3096c9.7928,-17.96844 19.00162,-48.15541 19.00162,-48.15541s-18.23796,-10.6463 -39.93485,-19.31607c-16.71065,-6.69324 -37.32943,-13.47633 -37.32943,-13.47633s-33.42129,47.34683 -42.54027,56.8701s-68.5945,27.35694 -68.5945,27.35694l-58.5771,82.11575l-71.60422,32.56779z"/>
+                  <path stroke="null" fill="#b42f17" d="m183.50053,395.44312l-28.21044,-6.15419s-13.79077,-15.31809 -16.26143,-19.94496c-2.47066,-4.58195 -0.6289,-10.10725 6.42372,-10.73614s28.52489,-0.6289 42.04614,-2.15621c13.47633,-1.52732 38.63214,-6.73816 54.3096,-26.05423c15.63254,-19.31607 22.68515,-47.61636 26.68313,-64.73129c5.66006,-24.12263 20.21449,-37.68879 41.68677,-42.89964s60.10442,-4.17766 74.20964,-15.22825c14.10522,-11.05059 18.50749,-47.39175 23.35897,-62.44031c6.42372,-19.94496 19.94496,-30.99555 34.36463,-31.89397c17.65399,-1.12303 38.31769,8.35532 38.31769,8.35532l-24.79644,29.37839l-29.42331,78.20762s-107.45125,33.55605 -108.88872,33.55605c-1.43747,0 -40.29422,61.90126 -42.67504,65.71955c-2.38082,3.81829 -36.47592,51.79402 -44.60664,53.23149c-8.22056,1.4824 -46.53825,13.79077 -46.53825,13.79077z"/>
+                  <path stroke="null" fill="#feb896" d="m551.35934,51.66202c-10.82598,-0.04492 -13.79077,13.79077 -15.04857,21.47228c-1.21287,7.68151 -1.84176,20.25941 -8.57993,31.89397s-16.57588,16.57588 -16.57588,16.57588s-62.53016,-8.3104 -79.51033,26.4136c-18.19304,37.23958 -8.53501,58.84663 -30.32174,76.0514c-35.53258,28.03076 -66.57306,3.05463 -99.36545,32.52287c-24.88628,22.32578 -33.73574,92.31284 -74.52409,115.04291s-72.99677,16.6208 -72.99677,16.6208l15.94699,20.21449s18.14812,-4.2675 29.87252,-5.92958c5.34561,-0.76366 8.17564,-0.13476 9.43343,0.22461c2.83003,0.89842 2.15621,3.414 2.15621,3.414s20.21449,-6.91785 40.42898,-25.02105c20.25941,-18.1032 41.1028,-58.5771 45.10077,-67.47148c3.99798,-8.89438 12.57791,-23.94294 17.15986,-19.63052s-10.78106,61.40713 -36.2064,97.25416c-21.47228,30.23189 -44.38204,39.03643 -58.30757,44.65156c-13.47633,5.43545 -18.77702,6.01943 -18.77702,6.01943s5.61514,5.7499 10.19709,10.19709c3.32416,3.23432 9.56819,8.75961 9.56819,8.75961s30.27681,-5.52529 67.69608,-41.73169s51.61433,-103.36343 77.21935,-136.47027c22.1461,-28.65966 51.92878,-30.59126 66.6629,-37.01498s25.42534,-16.98017 30.95063,-37.23958s9.52327,-54.62405 39.26103,-62.57508s63.78795,1.84176 76.6803,-26.36868c12.89235,-28.21044 13.02712,-58.89155 13.02712,-58.89155s-26.05423,-8.9393 -41.14772,-8.98422z"/>
+                  <path stroke="null" fill="#fc6b4a" d="m483.9777,163.74014c5.43545,-2.24605 21.74181,7.50182 24.12263,16.12667c2.3359,8.66977 2.3359,13.56617 6.78308,18.23796c4.44719,4.67179 15.45285,8.04088 15.67746,13.11696c0.31445,6.19911 -18.73209,22.23594 -40.69851,14.95872c-22.01133,-7.2323 -20.12465,-22.50547 -20.34925,-25.33549s7.68151,-34.27479 14.46459,-37.10482z"/>
+                  <path stroke="null" fill="#fc6b4a" d="m430.38684,139.61751c-0.6289,-2.65034 -14.23999,-7.81627 -18.50749,3.14448c-4.40227,11.32011 -5.21085,19.09146 -0.53905,24.21247c2.78511,3.05463 6.06435,3.23432 7.90611,1.66208c1.84176,-1.57224 1.07811,-4.76164 6.28895,-16.6208c2.11129,-4.8964 5.52529,-9.52327 4.85148,-12.39822z"/>
+                  <path stroke="null" fill="#faffff" d="m421.58231,176.13836s1.66208,1.34763 6.82801,1.4824c7.4569,0.22461 11.05059,-6.73816 16.93525,-4.40227c6.37879,2.51558 7.81627,9.65803 8.62485,14.28491c0.89842,4.94132 3.414,7.72643 6.55848,8.35532c2.83003,0.53905 6.42372,-1.16795 6.42372,-1.16795s2.15621,-8.9393 6.06435,-19.40591c2.06637,-5.57022 7.09753,-13.38648 7.09753,-13.38648s-2.20113,-4.49211 -10.15217,-5.83974c-7.00769,-1.16795 -10.60138,3.36908 -17.96844,-0.6289c-6.01943,-3.27924 -4.0429,-7.4569 -9.61311,-12.03885c-4.31242,-3.59369 -5.7499,-3.09956 -5.7499,-3.09956s-4.2675,4.67179 -8.40024,14.73412c-3.72845,9.25374 -6.64832,21.11291 -6.64832,21.11291z"/>
+                  <path stroke="null" fill="#faffff" d="m566.45283,76.45846c-6.24403,2.24605 -13.74585,18.1032 -8.22056,27.896c5.52529,9.7928 23.62849,9.7928 23.62849,9.7928s3.1894,-8.53501 4.67179,-14.28491c1.4824,-5.7499 3.14448,-13.11696 3.14448,-13.11696s-8.44516,-3.95306 -11.45488,-6.28895c-2.91987,-2.29098 -5.79482,-6.15419 -11.76933,-3.99798z"/>
+                  <path stroke="null" fill="#fc6b48" d="m589.81179,86.79031s8.66977,4.22258 25.33549,2.69527c13.16188,-1.21287 19.8102,-1.25779 23.44881,3.1894c3.63861,4.49211 3.27924,11.76933 1.4824,20.70862c-2.3359,11.76933 -8.17564,14.59935 -17.2497,11.67948c-9.20882,-2.96479 -18.68717,-6.42372 -22.77499,-7.59166c-7.63659,-2.11129 -18.05828,-3.27924 -18.05828,-3.27924s2.96479,-8.35532 4.44719,-13.70093c1.4824,-5.34561 3.36908,-13.70093 3.36908,-13.70093z"/>
+                  <path stroke="null" fill="#fa6c43" d="m292.56894,236.2877c-4.62687,0.31445 -15.5427,11.45488 -14.37475,18.77702c0.89842,5.61514 7.18737,9.1639 8.71469,9.7928c3.95306,1.61716 8.3104,-6.73816 10.78106,-9.25374c2.47066,-2.51558 7.99595,-6.06435 7.68151,-9.25374c-0.44921,-4.44719 -7.00769,-10.42169 -12.80251,-10.06232z"/>
+                  <path stroke="null" fill="#fefeff" d="m291.13147,270.38281c-1.30271,2.65034 5.70498,8.9393 10.19709,11.27519c4.49211,2.3359 13.02712,-3.45892 20.70862,2.29098s5.07608,15.18333 7.86119,18.55241c2.78511,3.414 7.72643,8.44516 14.10522,10.33185c4.58195,1.34763 5.88466,-3.05463 10.37677,-11.63456c4.53703,-8.62485 6.10927,-9.07406 5.88466,-11.63456c-0.26953,-3.32416 -9.92756,-13.43141 -17.78875,-18.77702s-18.9567,-10.42169 -22.1461,-13.65601c-3.1894,-3.1894 -5.79482,-9.52327 -8.40024,-8.04088c-1.84176,1.03319 -7.09753,4.13274 -11.81425,9.1639c-3.63861,3.86321 -7.59166,9.34359 -8.98422,12.12869z"/>
+                  <path stroke="null" fill="#fa6c43" d="m360.93884,300.79438c-5.03116,1.97653 -10.91582,14.64428 -11.23027,18.01336c-0.35937,4.17766 9.07406,13.02712 14.59935,13.02712s13.2068,-13.2068 11.94901,-17.69891c-1.30271,-4.44719 -10.78106,-15.13841 -15.31809,-13.34156z"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="text-xs tracking-[0.22em] uppercase text-[#6e675a] mb-4">
+          Est. 1999 &middot; The Criminal Organization
+        </p>
+        <h1 class="text-4xl sm:text-6xl font-normal tracking-[0.14em] uppercase text-[#1b263b] mb-6">
+          SLANINA GAG
+        </h1>
+        <div class="w-20 h-0.5 bg-[#b89b5e] mx-auto mb-8"></div>
+
+        <!-- Formal Mission Statement -->
+        <p class="max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-[#2c2825] mb-10">
+          Founded in 1999, Croatia, Slanina Gag is the criminal organization dedicated to controlled
+          violence, legal and illegal product distribution, and the silencing of opposing organizations.
+          We have remained legal in this country since 1999, and our highest priorities are in staying that way.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="formal-btn px-7 py-3" onclick="switchTab('members')">
+            Executive Directory
+          </button>
+          <button class="formal-btn-outline px-7 py-3" onclick="switchTab('shop')">
+            View Catalog
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Executive Notice Box -->
+      <div class="formal-card p-6 sm:p-8 border-l-4 border-l-[#1b263b]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+          <h2 class="text-xs tracking-[0.18em] uppercase font-bold text-[#1b263b]">
+            Executive Notice
+          </h2>
+          <span class="text-xs text-[#6e675a] italic">Memorandum No. 2026-01</span>
+        </div>
+        <p class="text-sm sm:text-base text-[#2c2825] leading-relaxed">
+          All divisions are currently operating on schedule. Official correspondence and product
+          inquiries are reviewed by the Executive Board in the order received. Further archival
+          records and photographic assets will be published upon final board approval.
+        </p>
+      </div>
+    </section>
+
+
+<!-- ================= MEMBERS TAB ================= -->
+    <section id="tab-members" class="tab-section">
+      <div class="text-center mb-12">
+        <p class="text-xs tracking-[0.2em] uppercase text-[#5c5549] mb-2">Leadership</p>
+        <h1 class="text-3xl sm:text-4xl font-normal tracking-[0.1em] uppercase text-[#1b263b] mb-4">
+          Executive Directory
+        </h1>
+        <div class="w-16 h-0.5 bg-[#b89b5e] mx-auto"></div>
+      </div>
+
+      <!-- Responsive 1-column mobile, 2-column tablet/desktop grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+        <!-- Member 1 -->
+        <article class="formal-card p-6 sm:p-8 flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[#e6e1d6] border border-[#8f887a] mb-6 overflow-hidden">
+            <img
+              src="images/stjepan.png"
+              alt="Stjepan Đurković"
+              class="w-full h-full object-cover"
+            >
+          </div>
+          <h2 class="text-xl font-bold text-[#1b263b] mb-1">Stjepan Đurković</h2>
+          <p class="text-xs tracking-[0.12em] uppercase text-[#6e675a] mb-4 pb-3 border-b border-[#c9c1b2]">
+            Founder &amp; Director of Operations
+          </p>
+          <p class="text-sm leading-relaxed text-[#2c2825]">
+            Oversees organizational governance, digital infrastructure, and long-term strategic alignment
+            across all Slanina Gag initiatives.
+          </p>
+        </article>
+
+        <!-- Member 2 -->
+        <article class="formal-card p-6 sm:p-8 flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[#e6e1d6] border border-[#8f887a] mb-6 overflow-hidden">
+            <img
+              src="images/sven.png"
+              alt="Sven Bošnjak"
+              class="w-full h-full object-cover"
+            >
+          </div>
+          <h2 class="text-xl font-bold text-[#1b263b] mb-1">Sven Bošnjak</h2>
+          <p class="text-xs tracking-[0.12em] uppercase text-[#6e675a] mb-4 pb-3 border-b border-[#c9c1b2]">
+            Co-Founder &amp; PR Manager
+          </p>
+          <p class="text-sm leading-relaxed text-[#2c2825]">
+            Directs executive approvals, external partnerships, and brand continuity for the
+            organization's core holdings.
+          </p>
+        </article>
+
+        <!-- Member 3 -->
+        <article class="formal-card p-6 sm:p-8 flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[#e6e1d6] border border-[#8f887a] mb-6 overflow-hidden">
+            <img
+              src="images/lagabet.png"
+              alt="Antonio La'gabet"
+              class="w-full h-full object-cover"
+            >
+          </div>
+          <h2 class="text-xl font-bold text-[#1b263b] mb-1">Antonio La'gabet</h2>
+          <p class="text-xs tracking-[0.12em] uppercase text-[#6e675a] mb-4 pb-3 border-b border-[#c9c1b2]">
+            Director of Government Affairs &amp; External Affairs
+          </p>
+          <p class="text-sm leading-relaxed text-[#2c2825]">
+            Responsible for confidential oversight, risk assessment, and maintaining operational
+            discretion throughout the organization.
+          </p>
+        </article>
+
+        <!-- Member 4 -->
+        <article class="formal-card p-6 sm:p-8 flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[#e6e1d6] border border-[#8f887a] mb-6 overflow-hidden">
+            <img
+              src="images/zbonto.png"
+              alt="Zbonto"
+              class="w-full h-full object-cover"
+            >
+          </div>
+          <h2 class="text-xl font-bold text-[#1b263b] mb-1">Zbonto</h2>
+          <p class="text-xs tracking-[0.12em] uppercase text-[#6e675a] mb-4 pb-3 border-b border-[#c9c1b2]">
+            Assasin &amp; Tactical Executor
+          </p>
+          <p class="text-sm leading-relaxed text-[#2c2825]">
+            Serves as the official assasin for Slanina Gag in killing off any problematic individuals, collecting valuable
+            information from opposing organizations and executing operations for the organization.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= SHOP TAB ================= -->
+    <section id="tab-shop" class="tab-section">
+      <div class="text-center mb-12">
+        <p class="text-xs tracking-[0.2em] uppercase text-[#5c5549] mb-2">Acquisitions</p>
+        <h1 class="text-3xl sm:text-4xl font-normal tracking-[0.1em] uppercase text-[#1b263b] mb-4">
+          Green Market
+        </h1>
+        <div class="w-16 h-0.5 bg-[#b89b5e] mx-auto mb-4"></div>
+        <p class="text-sm text-[#4a443a] italic">
+          All items are currently unavailable for purchase due to internal problems. We are trying our best to put them on sale again.
+        </p>
+      </div>
+
+      <!-- Formal bordered catalog cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Listing 1 -->
+        <div class="formal-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-baseline border-b border-[#c9c1b2] pb-2 mb-4">
+              <span class="text-xs uppercase tracking-[0.12em] text-[#6e675a]">Ref. SG-001</span>
+              <span class="text-xs uppercase tracking-[0.1em] text-[#1b263b] font-bold">Citrus</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#1b263b] mb-2">Oranges</h2>
+            <p class="text-sm text-[#2c2825] leading-relaxed mb-6">
+              Home-grown by the organization and hand-selected so only the finest oranges are sold.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#c9c1b2] flex items-center justify-between gap-3">
+            <span class="text-base font-bold text-[#1b263b]">&euro;1,99</span>
+            <button
+              class="formal-btn px-4 py-2"
+              onclick="showPopup('Order Inquiry Received', 'Item Ref. SG-001 (Standard Grade Orange) is currently out of stock. Your inquiry has been logged for future allocation.')"
+            >
+              Inquire / Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Listing 2 -->
+        <div class="formal-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-baseline border-b border-[#c9c1b2] pb-2 mb-4">
+              <span class="text-xs uppercase tracking-[0.12em] text-[#6e675a]">Ref. SG-002</span>
+              <span class="text-xs uppercase tracking-[0.1em] text-[#1b263b] font-bold">Emblem</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#1b263b] mb-2">Orange Dictator</h2>
+            <p class="text-sm text-[#2c2825] leading-relaxed mb-6">
+              Bet you thought it was Trump. It isn't, idiot. We don't know why we have this guy so we're selling him because he is being annoying.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#c9c1b2] flex items-center justify-between gap-3">
+            <span class="text-base font-bold text-[#1b263b]">&euro;-999,99</span>
+            <button
+              class="formal-btn px-4 py-2"
+              onclick="showPopup('Order Inquiry Received', 'Item Ref. SG-002 (Archival Banana Edition) is presently unavailable. Please consult the Executive Office for reprints.')"
+            >
+              Inquire / Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Listing 3 -->
+        <div class="formal-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-baseline border-b border-[#c9c1b2] pb-2 mb-4">
+              <span class="text-xs uppercase tracking-[0.12em] text-[#6e675a]">Ref. SG-003</span>
+              <span class="text-xs uppercase tracking-[0.1em] text-[#1b263b] font-bold">Reserved</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#1b263b] mb-2">Poison</h2>
+            <p class="text-sm text-[#2c2825] leading-relaxed mb-6">
+              Can someone please buy this? And then send it to Sleng Geng, but in like, beer bottles, so they drink it? We would really appreciate it.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#c9c1b2] flex items-center justify-between gap-3">
+            <span class="text-base font-bold text-[#1b263b]">&euro;1,79</span>
+            <button
+              class="formal-btn px-4 py-2"
+              onclick="showPopup('Order Inquiry Received', 'Item Ref. SG-003 (Executive Parcel) is currently held pending compliance review by Special Affairs.')"
+            >
+              Inquire / Order
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CONTACT TAB ================= -->
+    <section id="tab-contact" class="tab-section">
+      <div class="text-center mb-12">
+        <p class="text-xs tracking-[0.2em] uppercase text-[#5c5549] mb-2">Correspondence</p>
+        <h1 class="text-3xl sm:text-4xl font-normal tracking-[0.1em] uppercase text-[#1b263b] mb-4">
+          Contact the Office
+        </h1>
+        <div class="w-16 h-0.5 bg-[#b89b5e] mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Official Correspondence Details -->
+        <aside class="formal-card p-6 sm:p-8 flex flex-col gap-6">
+          <div>
+            <h2 class="text-xs uppercase tracking-[0.15em] text-[#1b263b] font-bold mb-2">Registered Office</h2>
+            <p class="text-sm text-[#2c2825] leading-relaxed">
+              Slanina Gag &mdash; The Criminal Organization<br>
+              Office of the Director of Operations<br>
+              Ulica Prdomira IV, 12, Osijek
+            </p>
+          </div>
+          <div class="border-t border-[#c9c1b2] pt-4">
+            <h2 class="text-xs uppercase tracking-[0.15em] text-[#1b263b] font-bold mb-2">Electronic Mail</h2>
+            <p class="text-sm text-[#2c2825]">slanina.gag@gmail.com</p>
+          </div>
+          <div class="border-t border-[#c9c1b2] pt-4">
+            <h2 class="text-xs uppercase tracking-[0.15em] text-[#1b263b] font-bold mb-2">Office Hours</h2>
+            <p class="text-sm text-[#2c2825] leading-relaxed">
+              Monday &ndash; Friday<br>
+              09:00 &ndash; 17:00 CET (By Appointment)
+            </p>
+          </div>
+        </aside>
+
+        <!-- Clean Inquiry Form -->
+        <div class="formal-card p-6 sm:p-8 md:col-span-2">
+          <form onsubmit="handleContactSubmit(event)" class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="senderName" class="block text-xs uppercase tracking-[0.12em] text-[#1b263b] font-bold mb-2">
+                  Full Name
+                </label>
+                <input
+                  id="senderName"
+                  type="text"
+                  placeholder="Enter your name"
+                  class="w-full border border-[#8f887a] bg-[#faf8f4] p-3 text-sm text-[#1c1917] focus:outline-none focus:border-[#1b263b]"
+                />
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs uppercase tracking-[0.12em] text-[#1b263b] font-bold mb-2">
+                  Return Address (Email)
+                </label>
+                <input
+                  id="senderEmail"
+                  type="email"
+                  placeholder="name@example.com"
+                  class="w-full border border-[#8f887a] bg-[#faf8f4] p-3 text-sm text-[#1c1917] focus:outline-none focus:border-[#1b263b]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMsg" class="block text-xs uppercase tracking-[0.12em] text-[#1b263b] font-bold mb-2">
+                Nature of Inquiry
+              </label>
+              <textarea
+                id="senderMsg"
+                rows="5"
+                placeholder="Please provide details regarding your correspondence..."
+                class="w-full border border-[#8f887a] bg-[#faf8f4] p-3 text-sm text-[#1c1917] focus:outline-none focus:border-[#1b263b] resize-y"
+              ></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" class="formal-btn px-8 py-3 w-full sm:w-auto">
+                Submit Correspondence
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Darker Slate-Gray Footer -->
+  <footer class="w-full bg-[#2f3640] border-t-2 border-[#b89b5e] py-6 px-6 text-center">
+    <p class="text-xs tracking-[0.14em] uppercase text-[#d6cfc0]">
+      &copy; 1999 Slanina Gag &middot; The Criminal Organization &middot; All Rights Reserved
+    </p>
+  </footer>
+
+  <!-- Refined Formal Modal Popup (replaces browser alert()) -->
+  <div id="popupOverlay" class="fixed inset-0 bg-[#1b263b]/70 hidden items-center justify-center p-4 z-50" onclick="closePopup(event)">
+    <div class="formal-card p-8 max-w-md w-full text-center border-t-4 border-t-[#b89b5e]" onclick="event.stopPropagation()">
+      <p class="text-[11px] uppercase tracking-[0.18em] text-[#6e675a] mb-2">Official Notice</p>
+      <h3 id="popupTitle" class="text-xl font-bold text-[#1b263b] mb-4 pb-3 border-b border-[#c9c1b2]">Notice</h3>
+      <p id="popupMessage" class="text-sm leading-relaxed text-[#2c2825] mb-6"></p>
+      <button class="formal-btn px-8 py-2.5" onclick="hidePopup()">
+        Acknowledge
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Switches the visible tab section without reloading the page.
+     * @param {string} tabName - One of: 'home', 'members', 'shop', 'contact'
+     */
+    function switchTab(tabName) {
+      const sections = document.querySelectorAll('.tab-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      const targetSection = document.getElementById('tab-' + tabName);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Displays the formal confirmation/inquiry modal.
+     */
+    function showPopup(title, message) {
+      document.getElementById('popupTitle').textContent = title;
+      document.getElementById('popupMessage').textContent = message;
+      const overlay = document.getElementById('popupOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    /**
+     * Hides the formal modal.
+     */
+    function hidePopup() {
+      const overlay = document.getElementById('popupOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    /**
+     * Closes the modal if the user clicks outside the card.
+     */
+    function closePopup(event) {
+      if (event.target.id === 'popupOverlay') {
+        hidePopup();
+      }
+    }
+
+    /**
+     * Handles the correspondence form submission with a formal confirmation modal.
+     */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      document.getElementById('senderName').value = '';
+      document.getElementById('senderEmail').value = '';
+      document.getElementById('senderMsg').value = '';
+      showPopup(
+        'Correspondence Logged',
+        'Thank you for contacting the Office of the Director of Operations. Your inquiry has been formally received and filed for review.'
+      );
+    }
+  </script>
 </body>
 </html>
