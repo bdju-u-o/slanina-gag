@@ -450,7 +450,12 @@
 
         <!-- Clean Inquiry Form -->
         <div class="formal-card p-6 sm:p-8 md:col-span-2">
-          <form onsubmit="handleContactSubmit(event)" class="flex flex-col gap-5">
+          <form
+            id="inquiryForm"
+            data-form-url="https://docs.google.com/forms/u/0/d/1gOe5byOuXkUredMpK1wKuJYsHctXrqcdztGjB9OPzjE/previewResponse"
+            onsubmit="handleContactSubmit(event)"
+            class="flex flex-col gap-5"
+          >
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="senderName" class="block text-xs uppercase tracking-[0.12em] text-[#1b263b] font-bold mb-2">
@@ -458,7 +463,9 @@
                 </label>
                 <input
                   id="senderName"
+                  name="entry.998491634"
                   type="text"
+                  required
                   placeholder="Enter your name"
                   class="w-full border border-[#8f887a] bg-[#faf8f4] p-3 text-sm text-[#1c1917] focus:outline-none focus:border-[#1b263b]"
                 />
@@ -469,7 +476,9 @@
                 </label>
                 <input
                   id="senderEmail"
+                  name="entry.2090285381"
                   type="email"
+                  required
                   placeholder="name@example.com"
                   class="w-full border border-[#8f887a] bg-[#faf8f4] p-3 text-sm text-[#1c1917] focus:outline-none focus:border-[#1b263b]"
                 />
@@ -482,19 +491,23 @@
               </label>
               <textarea
                 id="senderMsg"
+                name="entry.1688211886"
                 rows="5"
+                required
                 placeholder="Please provide details regarding your correspondence..."
                 class="w-full border border-[#8f887a] bg-[#faf8f4] p-3 text-sm text-[#1c1917] focus:outline-none focus:border-[#1b263b] resize-y"
               ></textarea>
             </div>
 
-            <div class="pt-2">
-              <button type="submit" class="formal-btn px-8 py-3 w-full sm:w-auto">
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <button id="submitBtn" type="submit" class="formal-btn px-8 py-3 w-full sm:w-auto">
                 Submit Correspondence
               </button>
+              <p id="formStatus" class="text-xs uppercase tracking-[0.12em] text-[#1b263b] font-bold hidden"></p>
             </div>
           </form>
         </div>
+
       </div>
     </section>
 
@@ -574,17 +587,44 @@
     }
 
     /**
-     * Handles the correspondence form submission with a formal confirmation modal.
+     * Submits the form to Google Forms and triggers the formal confirmation modal.
      */
-    function handleContactSubmit(event) {
+    async function handleContactSubmit(event) {
       event.preventDefault();
-      document.getElementById('senderName').value = '';
-      document.getElementById('senderEmail').value = '';
-      document.getElementById('senderMsg').value = '';
-      showPopup(
-        'Correspondence Logged',
-        'Thank you for contacting the Office of the Director of Operations. Your inquiry has been formally received and filed for review.'
-      );
+
+      const form = event.target;
+      const url = form.dataset.formUrl;
+      const btn = document.getElementById('submitBtn');
+      const formData = new FormData(form);
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Transmitting...';
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+
+        form.reset();
+        showPopup(
+          'Correspondence Logged',
+          'Thank you for contacting the Office of the Director of Operations. Your inquiry has been formally received and filed for review.'
+        );
+      } catch (error) {
+        showPopup(
+          'Transmission Error',
+          'We were unable to log your inquiry. Please verify your connection and try again.'
+        );
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Submit Correspondence';
+        }
+      }
     }
   </script>
 </body>
